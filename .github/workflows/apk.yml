@@ -1,0 +1,21 @@
+name: Buat APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Pasang alat Android
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aapt apksigner zipalign dalvik-exchange android-sdk-platform-23
+      - name: Bangun APK
+        run: |
+          unzip -oq GLUPZ-Suara.zip
+          sh glupzsuara/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: GLUPZ-Suara-APK
+          path: glupzsuara/out/GLUPZ-Suara.apk
